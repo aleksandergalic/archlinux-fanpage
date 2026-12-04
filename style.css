@@ -1,1 +1,550 @@
-﻿
+﻿:root {
+    --bg: #070b12;
+    --bg-elevated: #0e1522;
+    --card-bg: #111927;
+    --stage-bg: #090e17;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #e6edf3;
+    --text-muted: #8b9bb4;
+    --logo-color: #1793D1;
+    --logo-glow: rgba(23, 147, 209, 0.55);
+    --logo-glow-soft: rgba(23, 147, 209, 0.16);
+    /* --radius: 16px; */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    background: radial-gradient(circle at 50% 0%, var(--logo-glow-soft), transparent 55%), var(--bg);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Header / Menu */
+.top-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 2rem;
+    background: rgba(8, 12, 20, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+}
+
+.brand-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--logo-color);
+    filter: drop-shadow(0 0 8px var(--logo-glow));
+    transition: color 0.2s ease, transform 0.25s ease, filter 0.2s ease;
+}
+
+.brand:hover .brand-icon {
+    transform: scale(1.08);
+}
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.3rem;
+    /* border-radius: 999px; */
+    border: 1px solid var(--border);
+}
+
+.nav-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    /* border-radius: 999px; */
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-btn:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-btn.active {
+    color: #ffffff;
+    background: var(--logo-color);
+    box-shadow: 0 0 16px var(--logo-glow);
+}
+
+/* Main Content */
+.page {
+    flex: 1;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.intro {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.intro h1 {
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.45rem;
+}
+
+.intro p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+}
+
+.intro strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* Controls Bar */
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding: 1rem 1.35rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    /* border-radius: var(--radius); */
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.control-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.color-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+#colorPicker {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    /* border-radius: 50%; */
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+#colorPicker:hover {
+    transform: scale(1.08);
+    border-color: #ffffff;
+}
+
+#colorPicker::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+#colorPicker::-webkit-color-swatch {
+    border: none;
+    /* border-radius: 50%; */
+}
+
+#colorPicker::-moz-color-swatch {
+    border: none;
+    /* border-radius: 50%; */
+}
+
+.hex-badge {
+    font-family: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    padding: 0.32rem 0.65rem;
+    /* border-radius: 8px; */
+    min-width: 86px;
+    text-align: center;
+}
+
+.swatches {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.swatch {
+    width: 24px;
+    height: 24px;
+    /* border-radius: 50%; */
+    border: 2px solid transparent;
+    background: var(--swatch);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.swatch:hover {
+    transform: scale(1.14);
+}
+
+.swatch.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 10px var(--swatch);
+}
+
+.style-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.style-pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    /* border-radius: 10px; */
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.style-pill:hover {
+    color: var(--text);
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.style-pill.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--logo-color);
+    box-shadow: 0 0 14px var(--logo-glow-soft), inset 0 0 0 1px var(--logo-color);
+}
+
+/* Showcase Grid */
+.showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+}
+
+body:not([data-view="all"]) .showcase-grid {
+    grid-template-columns: minmax(0, 560px);
+    justify-content: center;
+}
+
+body[data-view="bezier"] .logo-card:not([data-format="bezier"]),
+body[data-view="svg"] .logo-card:not([data-format="svg"]),
+body[data-view="png"] .logo-card:not([data-format="png"]) {
+    display: none;
+}
+
+.logo-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    /* border-radius: var(--radius); */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.logo-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px var(--logo-glow-soft);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.card-subtitle {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+}
+
+.format-tag {
+    font-family: "Fira Code", ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--logo-color);
+    background: var(--logo-glow-soft);
+    border: 1px solid var(--logo-glow);
+    padding: 0.24rem 0.55rem;
+    /* border-radius: 6px; */
+    white-space: nowrap;
+}
+
+.stage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: 1.4rem;
+    background: radial-gradient(circle at center, var(--logo-glow-soft) 0%, var(--stage-bg) 70%);
+    overflow: hidden;
+    perspective: 700px;
+}
+
+.stage canvas,
+.stage svg,
+.stage img {
+    width: 100%;
+    height: 100%;
+    max-width: 320px;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+    transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+}
+
+body:not([data-view="all"]) .stage canvas,
+body:not([data-view="all"]) .stage svg,
+body:not([data-view="all"]) .stage img {
+    max-width: 420px;
+    max-height: 420px;
+}
+
+.scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.card-footer {
+    padding: 0.8rem 1.2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.card-footer code {
+    font-family: "Fira Code", ui-monospace, monospace;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.12rem 0.38rem;
+    /* border-radius: 4px; */
+    font-size: 0.76rem;
+}
+
+/* ================================
+   Cool Rendering Styles
+   ================================ */
+
+/* 1. Neon Glow */
+body[data-style="neon"] .stage svg,
+body[data-style="neon"] .stage img {
+    filter: drop-shadow(0 0 12px var(--logo-glow)) drop-shadow(0 0 32px var(--logo-glow));
+}
+
+body[data-style="neon"] .logo-card:hover .stage svg,
+body[data-style="neon"] .logo-card:hover .stage img,
+body[data-style="neon"] .logo-card:hover .stage canvas {
+    transform: scale(1.03);
+}
+
+/* 2. Blueprint / Wireframe */
+body[data-style="blueprint"] .stage {
+    background-color: #06101e;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at center, var(--logo-glow-soft) 0%, transparent 72%);
+    background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+body[data-style="blueprint"] .stage #svgPath {
+    fill: var(--logo-glow-soft) !important;
+    stroke: var(--logo-color) !important;
+    stroke-dasharray: 90 24;
+    animation: blueprintDash 5s linear infinite;
+}
+
+body[data-style="blueprint"] .stage img {
+    opacity: 0.88;
+    filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 10px var(--logo-color));
+}
+
+@keyframes blueprintDash {
+    to {
+        stroke-dashoffset: -456;
+    }
+}
+
+/* 3. Hologram */
+body[data-style="hologram"] .stage {
+    background: radial-gradient(circle at center, var(--logo-glow-soft) 0%, #050911 75%);
+}
+
+body[data-style="hologram"] .scanlines {
+    opacity: 1;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+}
+
+body[data-style="hologram"] .stage svg,
+body[data-style="hologram"] .stage img,
+body[data-style="hologram"] .stage canvas {
+    opacity: 0.92;
+    animation: holoFloat 3.4s ease-in-out infinite;
+}
+
+body[data-style="hologram"] .stage svg,
+body[data-style="hologram"] .stage img {
+    filter:
+        drop-shadow(-4px 0 0 rgba(0, 255, 240, 0.5))
+        drop-shadow(4px 0 0 rgba(255, 45, 130, 0.45))
+        drop-shadow(0 0 20px var(--logo-glow));
+}
+
+@keyframes holoFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* 4. 3D Emboss */
+body[data-style="emboss"] .stage {
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.06), #070b13 70%);
+}
+
+body[data-style="emboss"] .stage svg,
+body[data-style="emboss"] .stage img {
+    filter:
+        drop-shadow(0 14px 20px rgba(0, 0, 0, 0.8))
+        drop-shadow(0 -2px 4px rgba(255, 255, 255, 0.16))
+        drop-shadow(0 0 18px var(--logo-glow-soft));
+}
+
+body[data-style="emboss"] .stage #svgPath {
+    fill: url(#embossGrad) !important;
+}
+
+body[data-style="emboss"] .stage svg,
+body[data-style="emboss"] .stage img,
+body[data-style="emboss"] .stage canvas {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(var(--tilt-scale, 1));
+}
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    padding: 1.25rem 1rem 1.75rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .showcase-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .top-header {
+        flex-direction: column;
+        padding: 0.85rem 1rem;
+    }
+
+    .top-nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        border-radius: 14px;
+    }
+
+    .showcase-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .controls-bar {
+        padding: 1rem;
+    }
+}

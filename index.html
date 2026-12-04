@@ -4,13 +4,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arch Linux Fanpage</title>
+    <title>Arch Linux Logo Showcase — Bézier, SVG &amp; PNG</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
-<body>
+<body data-style="neon" data-view="all">
+    <header class="top-header">
+        <a href="#top" class="brand" id="brandHome" title="Show all logo formats">
+            <svg class="brand-icon" viewBox="150.77 70.84 2520 2520" aria-hidden="true">
+                <path fill="currentColor"
+                    d="M 1410.68,222.04 C 1747.44,1010.71 1910.55,1327.36 2253.60,1946.66 2168.10,1900.14 2057.91,1849.31 1949.92,1827.50 2071.73,1882.65 2277.48,2040.42 2330.97,2089.83 2330.97,2089.83 2518.49,2437.45 2518.49,2437.45 2272.71,2279.20 1779.83,2063.40 1652.07,2063.97 1687.60,1956.31 1672.95,1515.58 1405.06,1513.86 1253.20,1517.73 1116.53,1768.51 1180.08,2062.09 927.11,2094.83 541.04,2299.42 303.05,2437.97 307.87,2439.63 1125.45,929.33 1110.05,924.02 1179.48,984.85 1313.83,1060.19 1426.52,1104.55 1384.85,1080.69 1214.96,940.57 1143.02,855.35 1149.90,856.08 1392.44,271.92 1410.68,222.04 Z" />
+            </svg>
+            <span class="brand-title">Arch Logo Lab</span>
+        </a>
 
+        <nav class="top-nav" aria-label="Logo format navigation">
+            <button type="button" class="nav-btn active" data-target="all">All</button>
+            <button type="button" class="nav-btn" data-target="bezier">Bézier Curve</button>
+            <button type="button" class="nav-btn" data-target="svg">SVG</button>
+            <button type="button" class="nav-btn" data-target="png">PNG</button>
+        </nav>
+    </header>
+
+    <main id="top" class="page">
+        <section class="intro">
+            <h1>Arch Linux Logo Showcase</h1>
+            <p>One emblem rendered three ways — mathematical <strong>Bézier curves</strong>, scalable <strong>SVG</strong>, and raster <strong>PNG</strong>.</p>
+        </section>
+
+        <section class="controls-bar" aria-label="Logo customization controls">
+            <div class="control-group">
+                <label for="colorPicker" class="control-label">Logo Color</label>
+                <div class="color-controls">
+                    <input type="color" id="colorPicker" value="#1793D1" aria-label="Choose logo color">
+                    <span id="colorHex" class="hex-badge">#1793D1</span>
+                    <div class="swatches" role="group" aria-label="Preset colors">
+                        <button type="button" class="swatch active" data-color="#1793D1" title="Arch Blue" style="--swatch: #1793D1"></button>
+                        <button type="button" class="swatch" data-color="#00F5D4" title="Cyber Mint" style="--swatch: #00F5D4"></button>
+                        <button type="button" class="swatch" data-color="#FF3366" title="Neon Crimson" style="--swatch: #FF3366"></button>
+                        <button type="button" class="swatch" data-color="#A855F7" title="Electric Violet" style="--swatch: #A855F7"></button>
+                        <button type="button" class="swatch" data-color="#F59E0B" title="Amber Gold" style="--swatch: #F59E0B"></button>
+                        <button type="button" class="swatch" data-color="#F1F5F9" title="Arctic White" style="--swatch: #F1F5F9"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <span class="control-label">Rendering Style</span>
+                <div class="style-pills" role="group" aria-label="Choose rendering style">
+                    <button type="button" class="style-pill active" data-style="neon">Neon Glow</button>
+                    <button type="button" class="style-pill" data-style="blueprint">Blueprint</button>
+                    <button type="button" class="style-pill" data-style="hologram">Hologram</button>
+                    <button type="button" class="style-pill" data-style="emboss">3D Emboss</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="showcase-grid" aria-label="Logo formats">
+            <article class="logo-card" data-format="bezier">
+                <header class="card-header">
+                    <div>
+                        <h2>Bézier Curve</h2>
+                        <span class="card-subtitle">HTML5 Canvas &bull; 12 cubic segments</span>
+                    </div>
+                    <span class="format-tag">CANVAS 2D</span>
+                </header>
+                <div class="stage">
+                    <canvas id="bezierCanvas" width="420" height="420" aria-label="Arch Linux logo drawn with Bézier curves"></canvas>
+                    <div class="scanlines" aria-hidden="true"></div>
+                </div>
+                <footer class="card-footer">
+                    <span>Drawn dynamically with <code>ctx.bezierCurveTo()</code></span>
+                </footer>
+            </article>
+
+            <article class="logo-card" data-format="svg">
+                <header class="card-header">
+                    <div>
+                        <h2>SVG Vector</h2>
+                        <span class="card-subtitle">Inline XML &bull; Resolution independent</span>
+                    </div>
+                    <span class="format-tag">VECTOR</span>
+                </header>
+                <div class="stage">
+                    <svg id="svgLogo" xmlns="http://www.w3.org/2000/svg" viewBox="150.77 70.84 2520 2520" role="img" aria-label="Arch Linux SVG logo">
+                        <defs>
+                            <linearGradient id="embossGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                                <stop offset="45%" stop-color="#1793D1" stop-opacity="1" id="embossMidStop" />
+                                <stop offset="100%" stop-color="#05080f" stop-opacity="0.85" />
+                            </linearGradient>
+                            <filter id="svgGlowFilter" x="-30%" y="-30%" width="160%" height="160%">
+                                <feGaussianBlur stdDeviation="45" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <path id="svgPath"
+                            fill="#1793D1"
+                            stroke="none"
+                            stroke-width="34"
+                            stroke-linejoin="round"
+                            d="M 1410.68,222.04
+                               C 1747.44,1010.71 1910.55,1327.36 2253.60,1946.66
+                                 2168.10,1900.14 2057.91,1849.31 1949.92,1827.50
+                                 2071.73,1882.65 2277.48,2040.42 2330.97,2089.83
+                                 2330.97,2089.83 2518.49,2437.45 2518.49,2437.45
+                                 2272.71,2279.20 1779.83,2063.40 1652.07,2063.97
+                                 1687.60,1956.31 1672.95,1515.58 1405.06,1513.86
+                                 1253.20,1517.73 1116.53,1768.51 1180.08,2062.09
+                                 927.11,2094.83 541.04,2299.42 303.05,2437.97
+                                 307.87,2439.63 1125.45,929.33 1110.05,924.02
+                                 1179.48,984.85 1313.83,1060.19 1426.52,1104.55
+                                 1384.85,1080.69 1214.96,940.57 1143.02,855.35
+                                 1149.90,856.08 1392.44,271.92 1410.68,222.04 Z" />
+                    </svg>
+                    <div class="scanlines" aria-hidden="true"></div>
+                </div>
+                <footer class="card-footer">
+                    <span>Crisp DOM <code>&lt;svg&gt;</code> path at any zoom</span>
+                </footer>
+            </article>
+
+            <article class="logo-card" data-format="png">
+                <header class="card-header">
+                    <div>
+                        <h2>PNG Raster</h2>
+                        <span class="card-subtitle">1024&times;1024px &bull; Alpha transparency</span>
+                    </div>
+                    <span class="format-tag">BITMAP</span>
+                </header>
+                <div class="stage">
+                    <img id="pngLogo" src="archlogo.png" alt="Arch Linux PNG logo">
+                    <div class="scanlines" aria-hidden="true"></div>
+                </div>
+                <footer class="card-footer">
+                    <span>Pixel raster image (<code>archlogo.png</code>)</span>
+                </footer>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Arch Linux Logo Showcase &bull; Bézier Curve, SVG &amp; PNG</p>
+    </footer>
 </body>
 
 </html>
